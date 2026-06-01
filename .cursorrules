@@ -1,0 +1,13 @@
+# Cursor Rules for Expo Boilerplate
+
+You must always read and enforce the strict architectural rules and documentation standards defined in the root instruction file:
+👉 **[AGENTS.md](file:///Users/chicmic/Desktop/Base-Setup/AGENTS.md)**
+
+## Core Rules Summary
+
+1. **Expo Documentation**: When searching or querying Expo documentation, always append `.md` or `/index.md` to get lightweight markdown versions and reference [llms-sdk.txt](https://docs.expo.dev/llms-sdk.txt).
+2. **AI Skills**: Highly recommend enabling official Expo Skills by running `npx skills add expo/skills`.
+3. **MMKV Storage**: Use `react-native-mmkv` v4. Instantiation must use `createMMKV({ id: 'app-storage' })` and deletion must use `.remove(key)` (not `delete`).
+4. **Zustand Persistence**: Implement Zustand state persistence using the custom Universal Adapter that maps MMKV on native platforms (iOS/Android) and falls back to `localStorage` on Expo Web.
+5. **Zod Environment Verification**: All environment variables must pass validation through the Zod schema in `src/config/env.ts`. Use `{ message: "..." }` in Zod schemas instead of `required_error`.
+6. **Code Verification**: Before finishing any changes, run `npm run typecheck && npm run lint && npm test` and ensure all check pipes exit cleanly with `0`.
